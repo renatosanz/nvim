@@ -1,4 +1,5 @@
 require("basics")
+require("statusline").setup()
 
 vim.cmd([[
 hi BufferLineFill guibg='#1D2021'
