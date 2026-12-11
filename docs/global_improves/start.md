@@ -1,5 +1,9 @@
 # Global improvements: keybinds, config, patterns
 
+> **Status (2026-12-11): resolved.** Every finding below has been implemented.
+> This file is kept as the historical audit; line numbers refer to the state
+> before the fixes.
+
 ## What this repo does
 
 `quick.nvim` is a single-user Neovim config (25 Lua files) built on lazy.nvim:

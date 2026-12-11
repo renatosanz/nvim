@@ -6,7 +6,7 @@ It is a personal setup derived from
 buffer tabs, sessions, terminal tabs, folding, markdown rendering, Flash motions
 and recent-file search.
 
-Launch time: **~55 ms** (measured with `nvim --headless --startuptime`).
+Launch time: **~41 ms** (measured with `nvim --headless --startuptime`).
 
 - [What is this?](#what-is-this)
 - [Key Features](#key-features)
@@ -110,8 +110,8 @@ to install `typescript-language-server` separately.
 
 ## Key Mappings
 
-No custom keymaps are defined. Only `Space` is set as the leader key; every
-mapping below comes from the plugins or from Neovim itself.
+`Space` is the leader key. The only custom mapping is `<Space>f` to format;
+every other mapping below comes from the plugins or from Neovim itself.
 
 ### Completion (Blink, default preset)
 
@@ -156,6 +156,12 @@ mapping below comes from the plugins or from Neovim itself.
 | `gO` | normal | Document symbols |
 | `<C-s>` | insert | Signature help |
 
+### Formatting (Conform)
+
+| Key | Mode | Action |
+|---|---|---|
+| `<Space>f` | n/v | Format the buffer or the selection |
+
 ### Oil (inside the Oil buffer)
 
 | Key | Action |
@@ -176,34 +182,16 @@ mapping below comes from the plugins or from Neovim itself.
 
 ### Plugins without default keymaps
 
-Telescope, Gitsigns, LazyGit, Mason, persistence.nvim, term.nvim, Flash,
-Conform and Bufferline do not define their own keymaps. Use their commands
-instead: `:Telescope`, `:LazyGit`, `:Mason`, `:Oil`, `:ConformInfo`, `:Lazy`,
-and Neovim's `:bnext` / `:bprevious` / `:bdelete` for buffers.
+Telescope, Gitsigns, LazyGit, Mason, persistence.nvim, term.nvim, Flash and
+Bufferline do not define their own keymaps. Use their commands instead:
+`:Telescope`, `:LazyGit`, `:Mason`, `:ConformInfo`, `:Lazy`, and Neovim's
+`:bnext` / `:bprevious` / `:bdelete` for buffers.
 
 ## Next / TODO
 
-Pending improvements, most important first. Details and options are in
-[`docs/global_improves/start.md`](docs/global_improves/start.md).
-
-- [ ] **Delete dead config.** `nvim_treesitter#foldexpr()`
-      (`lua/basics.lua:29`) no longer exists and is overridden by Origami.
-- [ ] **Remove the double Mason setup.** `mason.nvim` uses `config = true` and
-      `require("mason").setup()` is also called in `lua/plugins/lsp.lua`.
-- [ ] **Avoid duplicate TypeScript LSP.** Mason can auto-enable `ts_ls` while
-      `typescript-tools.nvim` is also attached; exclude `ts_ls`.
-- [ ] **Remove duplicate/obsolete options.** `termguicolors` and `background`
-      are set twice, `hidden` is always on in modern Neovim, and `enabled = true`
-      is the Gruvbox default.
-- [ ] **Give Conform a trigger.** With no keymap and no `format_on_save`, the
-      configured formatters never run. Add `format_on_save` or a command.
-- [ ] **DRY the config.** Merge the two `vim.diagnostic.config` calls, loop the
-      diagnostic highlight resets, move shared Telescope picker options into
-      `defaults`, and loop the `prettierd` formatter entries.
-- [ ] **Trim the markdown dependency.** `render-markdown` depends on the whole
-      `mini.nvim` suite; `mini.icons` is enough.
-- [ ] **Update the lockfile policy.** `lazy-lock.json` is gitignored; commit it
-      to keep plugin versions reproducible.
+The findings in [`docs/global_improves/start.md`](docs/global_improves/start.md)
+are resolved: `timeoutlen` is set, dead and duplicate config is gone, the LSP
+stack loads lazily, and `lazy-lock.json` is committed.
 
 ## Credits
 
