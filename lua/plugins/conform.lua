@@ -1,7 +1,7 @@
 local formatters = {
 	markdown = { "oxfmt" },
-	html = { "prettierd", "djlint" },
-	css = { "prettierd", "csskit" },
+	html = { "oxfmt", "djlint" },
+	css = { "oxfmt", "csskit" },
 	lua = { "stylua" },
 	python = { "black" },
 	rust = { "rustfmt", lsp_format = "fallback" },
@@ -17,7 +17,7 @@ for _, ft in ipairs({
 	"jsonc",
 	"svelte",
 }) do
-	formatters[ft] = { "prettierd" }
+	formatters[ft] = { "oxfmt" }
 end
 
 return {

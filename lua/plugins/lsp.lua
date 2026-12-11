@@ -19,7 +19,16 @@ return {
 			},
 		})
 
+		local registry = require("mason-registry")
+		for _, name in ipairs({ "stylua", "oxfmt" }) do
+			local ok, pkg = pcall(registry.get_package, name)
+			if ok and not pkg:is_installed() then
+				pkg:install()
+			end
+		end
+
 		require("mason-lspconfig").setup({
+			ensure_installed = { "rust_analyzer", "clangd" },
 			handlers = {
 				function(server_name)
 					-- typescript-tools owns TypeScript/JavaScript; ts_ls would attach twice.
