@@ -1,5 +1,5 @@
 return {
-	"nvim-lua/plenary.nvim",
-	"tpope/vim-sleuth",
-	"tpope/vim-rhubarb",
+	{ "nvim-lua/plenary.nvim", lazy = true },
+	{ "tpope/vim-sleuth", event = "VeryLazy" },
+	{ "tpope/vim-rhubarb", event = "VeryLazy" },
 }

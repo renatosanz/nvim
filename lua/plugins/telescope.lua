@@ -2,26 +2,23 @@ return {
 	"nvim-telescope/telescope.nvim",
 	event = "VeryLazy",
 	opts = {
-		pickers = {
-			git_branches = { previewer = false, theme = "ivy", show_remote_tracking_branches = false },
-			git_commits = { previewer = false, theme = "ivy" },
-			grep_string = { previewer = false, theme = "ivy" },
-			diagnostics = { previewer = false, theme = "ivy" },
-			find_files = { previewer = true, theme = "ivy" },
-			buffers = {
-				sort_lastused = true,
-				theme = "ivy",
-				previewer = false,
-			},
-			current_buffer_fuzzy_find = { theme = "ivy" },
-			resume = { previewer = true, theme = "ivy" },
-			smart_open = { previewer = true, theme = "ivy" },
-			live_grep = { theme = "ivy" },
-		},
 		defaults = {
+			previewer = false,
 			layout_config = {
 				prompt_position = "bottom",
 			},
+		},
+		pickers = {
+			git_branches = { theme = "ivy", show_remote_tracking_branches = false },
+			git_commits = { theme = "ivy" },
+			grep_string = { theme = "ivy" },
+			diagnostics = { theme = "ivy" },
+			find_files = { theme = "ivy", previewer = true },
+			buffers = { theme = "ivy", sort_lastused = true },
+			current_buffer_fuzzy_find = { theme = "ivy" },
+			resume = { theme = "ivy", previewer = true },
+			smart_open = { theme = "ivy", previewer = true },
+			live_grep = { theme = "ivy" },
 		},
 	},
 }

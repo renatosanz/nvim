@@ -1,5 +1,6 @@
 return {
 	"neovim/nvim-lspconfig",
+	event = "BufReadPre",
 	dependencies = {
 		{ "williamboman/mason.nvim", config = true },
 		"williamboman/mason-lspconfig.nvim",
@@ -18,11 +19,13 @@ return {
 			},
 		})
 
-		require("mason").setup()
-
 		require("mason-lspconfig").setup({
 			handlers = {
 				function(server_name)
+					-- typescript-tools owns TypeScript/JavaScript; ts_ls would attach twice.
+					if server_name == "ts_ls" then
+						return
+					end
 					require("lspconfig")[server_name].setup({
 						capabilities = capabilities,
 					})

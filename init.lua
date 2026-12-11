@@ -1,26 +1,15 @@
 require("basics")
 
-vim.o.background = "dark"
-vim.opt.termguicolors = true
-
 vim.cmd([[
 hi BufferLineFill guibg='#1D2021'
 hi BufferLineSeparator guibg='#1D2021'
 hi BufferLineSeparatorVisible guibg='#1D2021'
-set termguicolors
 ]])
 
 vim.cmd("highlight GitSignsCurrentLineBlame guifg=#888888 gui=italic")
 
 vim.diagnostic.config({
 	virtual_text = true,
-	signs = true,
-	underline = true,
-	update_in_insert = false,
-	severity_sort = true,
-})
-
-vim.diagnostic.config({
 	signs = {
 		text = {
 			[vim.diagnostic.severity.ERROR] = "󰃤",
@@ -29,12 +18,14 @@ vim.diagnostic.config({
 			[vim.diagnostic.severity.INFO] = "󰅪",
 		},
 	},
+	underline = true,
+	update_in_insert = false,
+	severity_sort = true,
 })
 
-vim.api.nvim_set_hl(0, "DiagnosticError", { bg = "NONE" })
-vim.api.nvim_set_hl(0, "DiagnosticWarn", { bg = "NONE" })
-vim.api.nvim_set_hl(0, "DiagnosticInfo", { bg = "NONE" })
-vim.api.nvim_set_hl(0, "DiagnosticHint", { bg = "NONE" })
+for _, severity in ipairs({ "Error", "Warn", "Info", "Hint" }) do
+	vim.api.nvim_set_hl(0, "Diagnostic" .. severity, { bg = "NONE" })
+end
 
 -- Setup lazy.nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
