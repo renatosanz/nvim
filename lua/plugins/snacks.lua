@@ -72,8 +72,20 @@ return {
 				},
 			},
 			sections = {
-			{ section = "header" },
-			{ section = "keys", gap = 1, padding = 1 },
+				{ section = "header" },
+				{ section = "keys", gap = 1, padding = 1 },
+				function()
+					local stats = require("lazy.stats").stats()
+					local ms = math.floor(stats.startuptime * 100 + 0.5) / 100
+					return {
+						align = "right",
+						text = {
+							{ " \u{f0e7} ", hl = "special" },
+							{ stats.loaded .. "/" .. stats.count .. " plugins", hl = "footer" },
+							{ " " .. ms .. "ms", hl = "special" },
+						},
+					}
+				end,
 			},
 		},
 	},
