@@ -20,7 +20,7 @@ Launch time: **~41 ms** (measured with `nvim --headless --startuptime`).
 ## What is this?
 
 This is a personal Neovim configuration written in Lua. It uses modern plugins
-(Treesitter, Telescope, Blink, Oil, Gitsigns, Flash) and the native Neovim LSP,
+(Treesitter, Snacks, Blink, Oil, Gitsigns, Flash) and the native Neovim LSP,
 with Mason for installing language servers, formatters and linters. It aims to
 stay fast and small while covering everyday coding: completion, formatting on
 demand, fuzzy finding, git hunks, file browsing, sessions and a floating terminal.
@@ -31,13 +31,13 @@ demand, fuzzy finding, git hunks, file browsing, sessions and a floating termina
 - **LSP integration**: native Neovim LSP with Mason for server management
 - **Smart formatting**: Conform.nvim formatter configuration
 - **Git integration**: Gitsigns for blame, diff and hunk management
-- **Fuzzy finding**: Telescope with the Ivy theme, plus smart recent-file search
+- **Fuzzy finding**: Snacks picker with recent-file search
 - **Motions**: Flash for jump-to-label navigation and Treesitter selection
 - **File navigation**: Oil.nvim for buffer-like file editing, Bufferline for tabs
 - **Smart editing**: auto-pairs, auto-tags, context-aware commenting, surround
 - **Folding**: nvim-origami with Treesitter/LSP folds and auto-fold of imports
 - **Sessions**: persistence.nvim for per-directory session restore
-- **Terminal**: term.nvim floating terminal with multiple terminal tabs
+- **Terminal**: Snacks floating terminal with multiple terminal tabs
 - **Markdown**: render-markdown for in-buffer rendering
 - **Minimal UI**: Gruvbox (transparent), Which-key for discoverable keymaps
 
@@ -50,7 +50,6 @@ demand, fuzzy finding, git hunks, file browsing, sessions and a floating termina
 - [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) - Snippets
 - [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) - Git decorations
 - [gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim) - Colorscheme
-- [lazygit.nvim](https://github.com/kdheepak/lazygit.nvim) - LazyGit integration
 - [mason.nvim](https://github.com/williamboman/mason.nvim) - Package manager
 - [mason-lspconfig.nvim](https://github.com/williamboman/mason-lspconfig.nvim) - Mason/LSP bridge
 - [nvim-autopairs](https://github.com/windwp/nvim-autopairs) - Auto-close pairs
@@ -64,11 +63,8 @@ demand, fuzzy finding, git hunks, file browsing, sessions and a floating termina
 - [persistence.nvim](https://github.com/folke/persistence.nvim) - Session management
 - [plenary.nvim](https://github.com/nvim-lua/plenary.nvim) - Lua utility library
 - [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) - Markdown rendering
-- [smart-open.nvim](https://github.com/danielfalk/smart-open.nvim) - Smart recent files
-- [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) - Fuzzy finder
-- [term.nvim](https://github.com/kessejones/term.nvim) - Floating terminal
+- [snacks.nvim](https://github.com/folke/snacks.nvim) - Dashboard, picker, terminal, LazyGit and more
 - [typescript-tools.nvim](https://github.com/pmizio/typescript-tools.nvim) - TypeScript support
-- [vim-rhubarb](https://github.com/tpope/vim-rhubarb) - GitHub integration
 - [vim-sleuth](https://github.com/tpope/vim-sleuth) - Auto-detect indentation
 - [which-key.nvim](https://github.com/folke/which-key.nvim) - Keybinding popup
 
@@ -76,7 +72,7 @@ demand, fuzzy finding, git hunks, file browsing, sessions and a floating termina
 
 - [Neovim 0.11 or above](https://neovim.io) (built-in LSP keymaps, Blink, `vim.treesitter.foldexpr`)
 - [Git](https://git-scm.com/)
-- [ripgrep](https://github.com/BurntSushi/ripgrep) for Telescope live grep
+- [ripgrep](https://github.com/BurntSushi/ripgrep) for Snacks picker live grep
 - [Node.js](https://nodejs.org/) for many LSP servers and formatters
 - A [Nerd Font](https://www.nerdfonts.com/) for icons (recommended)
 
