@@ -12,13 +12,14 @@ vim.opt.hlsearch = false
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 vim.opt.termguicolors = true
-vim.opt.signcolumn = "yes"
+vim.opt.signcolumn = "auto"
 vim.opt.hidden = true
 vim.opt.backup = false
 vim.opt.clipboard = "unnamedplus"
-vim.opt.writebackup = false
-vim.opt.swapfile = false
+vim.opt.writebackup = true
+vim.opt.swapfile = true
 vim.opt.list = true
+vim.opt.listchars = { tab = "» ", trail = "·", extends = "›", precedes = "‹" }
 vim.opt.laststatus = 3
 vim.opt.undofile = true
 vim.opt.undolevels = 5000
