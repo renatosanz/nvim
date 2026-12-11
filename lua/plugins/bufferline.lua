@@ -20,9 +20,9 @@ return {
 
 		local map = vim.keymap.set
 
-		map("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
-		map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev Buffer" })
-
+		-- map("n", "<Tab>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next Buffer" })
+		-- map("n", "<S-Tab>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Prev Buffer" })
+		--
 		for i = 1, 9 do
 			map("n", string.format("<A-%d>", i), function()
 				require("bufferline").go_to(i, true)

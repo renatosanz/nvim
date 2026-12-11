@@ -5,7 +5,7 @@ return {
 	keys = {
 		-- Restore the session for the current directory
 		{
-			"qs",
+			"<leader>qs",
 			function()
 				require("persistence").load()
 			end,
@@ -13,7 +13,7 @@ return {
 		},
 		-- Select a session to load
 		{
-			"qS",
+			"<leader>qS",
 			function()
 				require("persistence").select()
 			end,
@@ -21,7 +21,7 @@ return {
 		},
 		-- Restore the last session
 		{
-			"ql",
+			"<leader>ql",
 			function()
 				require("persistence").load({ last = true })
 			end,
@@ -29,7 +29,7 @@ return {
 		},
 		-- Stop Persistence from saving the session on exit
 		{
-			"qd",
+			"<leader>qd",
 			function()
 				require("persistence").stop()
 			end,
