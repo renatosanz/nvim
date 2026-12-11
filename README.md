@@ -94,26 +94,102 @@ Then install plugins:
 
     :Lazy sync
 
-Install language servers, formatters and linters with `:Mason`. Formatters used
-by Conform:
+Mason installs `stylua`, `oxfmt`, `rust-analyzer` and `clangd` automatically on
+startup. Other packages can be installed with `:Mason`. Formatters used by
+Conform:
 
-- `prettierd` — JavaScript/TypeScript/JSX/TSX/HTML/JSON/JSONC/CSS/GraphQL/Svelte
+- `oxfmt` — JavaScript/TypeScript/JSX/TSX/HTML/JSON/JSONC/CSS/GraphQL/Markdown/Svelte
 - `stylua` — Lua
 - `black` — Python
 - `rustfmt` — Rust
-- `oxfmt` — Markdown
 - `djlint` — HTML
 - `csskit` — CSS
+
+Svelte and Astro formatting is Prettier-backed in Oxfmt, so install `prettier`
+if you need those filetypes.
 
 TypeScript/JavaScript is handled by `typescript-tools.nvim`, so you do not need
 to install `typescript-language-server` separately.
 
 ## Key Mappings
 
-`Space` is the leader key. The only custom mapping is `<Space>f` to format;
-every other mapping below comes from the plugins or from Neovim itself.
+`Space` is the leader key. `<Space>` below means the leader key.
 
-### Completion (Blink, default preset)
+### Custom mappings
+
+These are defined in this config; everything after this section comes from the
+plugins or from Neovim itself.
+
+| Key | Mode | Action |
+|---|---|---|
+| `<Space>w` | normal | Force write |
+| `<Space>e` | normal | Show diagnostic float |
+| `<Space>L` | normal | Open Lazy |
+| `Q` | normal | Quit without saving |
+| `p` | visual | Paste without overwriting the register |
+
+Buffers and quickfix:
+
+| Key | Action |
+|---|---|
+| `tj` / `tk` | Previous / next buffer |
+| `tn` | New empty buffer |
+| `to` | Close other buffers |
+| `<Space>o` | Close other buffers and splits |
+| `<Space>bd` | Delete current buffer |
+| `<Space>j` / `<Space>k` | Next / previous quickfix item |
+
+Files and search:
+
+| Key | Action |
+|---|---|
+| `<Space>z` | Fuzzy find in current buffer |
+| `<Space>s` | Live grep |
+| `<Space>d` | Diagnostics |
+| `<Space>gb` / `<Space>gc` | Git branches / commits |
+| `<Space>g*` | Grep word under cursor |
+| `<Space>pf` / `<Space>po` | Find files / old files |
+| `<Space>c` | Resume last search |
+| `<Space>lg` | LazyGit |
+| `-` | Open Oil |
+| `<Space>?` | Show buffer-local keymaps |
+
+Flash:
+
+| Key | Mode | Action |
+|---|---|---|
+| `s` | n/x/o | Jump to a label |
+| `S` | n/x/o | Treesitter node jump |
+| `r` | o | Remote Flash |
+| `R` | o/x | Treesitter search |
+| `<C-s>` | command | Toggle Flash search |
+
+Gitsigns:
+
+| Key | Action |
+|---|---|
+| `]c` / `[c` | Next / previous hunk |
+| `<Space>hs` | Stage hunk (or selection) |
+| `<Space>hr` | Reset hunk (or selection) |
+| `<Space>hS` / `<Space>hu` / `<Space>hR` | Stage / undo stage / reset buffer |
+| `<Space>hp` | Preview hunk |
+| `<Space>hb` | Blame line (full) |
+| `<Space>hd` / `<Space>hD` | Diff this / against previous commit |
+| `<Space>tb` / `<Space>td` | Toggle line blame / deleted lines |
+| `ih` | Select hunk (operator/visual) |
+
+Sessions and terminal:
+
+| Key | Mode | Action |
+|---|---|---|
+| `<Space>qs` | normal | Restore session for current directory |
+| `<Space>qS` | normal | Select a session |
+| `<Space>ql` | normal | Restore last session |
+| `<Space>qd` | normal | Do not save current session on exit |
+| `<C-t>` | n/t | Toggle floating terminal |
+| `<Space>++` / `}` / `{` | terminal | New / next / previous terminal tab |
+
+### Completion (Blink)
 
 | Key | Mode | Action |
 |---|---|---|
@@ -121,7 +197,7 @@ every other mapping below comes from the plugins or from Neovim itself.
 | `<C-n>` / `<C-p>` | insert | Select next / previous item |
 | `<C-y>` | insert | Accept the selected item |
 | `<C-e>` | insert | Cancel the menu |
-| `<Tab>` / `<S-Tab>` | insert | Next / previous snippet placeholder |
+| `<Tab>` / `<S-Tab>` | insert | Select next / previous item |
 | `<C-k>` | insert | Show / hide signature help |
 | `<C-b>` / `<C-f>` | insert | Scroll documentation up / down |
 
@@ -180,12 +256,9 @@ every other mapping below comes from the plugins or from Neovim itself.
 | `g.` | Toggle hidden files |
 | `g\` | Toggle trash |
 
-### Plugins without default keymaps
+### Command-only plugins
 
-Telescope, Gitsigns, LazyGit, Mason, persistence.nvim, term.nvim, Flash and
-Bufferline do not define their own keymaps. Use their commands instead:
-`:Telescope`, `:LazyGit`, `:Mason`, `:ConformInfo`, `:Lazy`, and Neovim's
-`:bnext` / `:bprevious` / `:bdelete` for buffers.
+Mason is command-only: use `:Mason`. Conform also exposes `:ConformInfo`.
 
 ## Next / TODO
 
