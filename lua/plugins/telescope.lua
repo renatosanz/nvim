@@ -21,4 +21,15 @@ return {
 			live_grep = { theme = "ivy" },
 		},
 	},
+	keys = {
+		{ "<leader>z", "<cmd>Telescope current_buffer_fuzzy_find<cr>", desc = "File fuzzy find" },
+		{ "<leader>d", "<cmd>Telescope diagnostics<cr>", desc = "Show diagnostics" },
+		{ "<leader>gb", "<cmd>Telescope git_branches<cr>", desc = "Git branches" },
+		{ "<leader>gc", "<cmd>Telescope git_commits<cr>", desc = "Git commits" },
+		{ "<leader>g*", "<cmd>Telescope grep_string<cr>", desc = "Grep string" },
+		{ "<leader>pf", "<cmd>Telescope find_files<cr>", desc = "Find files" },
+		{ "<leader>po", "<cmd>Telescope oldfiles<cr>", desc = "Oldfiles" },
+		{ "<leader>c", "<cmd>Telescope resume<cr>", desc = "Resume search" },
+		{ "<leader>s", "<cmd>Telescope live_grep<cr>", desc = "Live grep" },
+	},
 }

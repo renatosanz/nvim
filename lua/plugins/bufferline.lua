@@ -17,4 +17,11 @@ return {
 			},
 		},
 	},
+	keys = {
+		{ "tj", "<cmd>BufferLineCyclePrev<cr>", desc = "Go to previous buffer" },
+		{ "tk", "<cmd>BufferLineCycleNext<cr>", desc = "Go to next buffer" },
+		{ "tn", "<cmd>enew<cr>", desc = "Open new empty buffer" },
+		{ "to", "<cmd>BufferLineCloseOthers<cr>", desc = "Close other buffers" },
+		{ "<leader>o", "<cmd>BufferLineCloseOthers<cr><cmd>only<cr>", desc = "Close other buffers and splits" },
+	},
 }

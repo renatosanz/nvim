@@ -67,6 +67,11 @@ return {
 		--
 		-- See the fuzzy documentation for more information
 		fuzzy = { implementation = "prefer_rust_with_warning" },
+		keymap = {
+			["<C-Space>"] = { "show" },
+			["<S-Tab>"] = { "select_prev", "fallback" },
+			["<Tab>"] = { "select_next", "fallback" },
+		},
 	},
 	opts_extend = { "sources.default" },
 }

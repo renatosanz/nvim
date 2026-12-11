@@ -42,3 +42,19 @@ vim.api.nvim_create_autocmd({ "VimResized" }, {
 	end,
 	desc = "Resize splits with terminal window",
 })
+
+-- Basic mappings
+local map = vim.keymap.set
+map("n", "<leader>w", ":w!<CR>", { desc = "Force write file" })
+map("n", "<leader>L", ":Lazy<CR>", { desc = "Open Lazy plugin manager" })
+map("n", "Q", ":q!<cr>", { desc = "Exit", remap = true })
+
+vim.keymap.set("n", "<space>e", vim.diagnostic.open_float, { desc = "Show diagnostic float" })
+
+-- paste without losing buffer
+map("v", "p", '"_dP')
+
+-- Buffer management (bufferline.nvim)
+map("n", "<leader>bd", ":bdelete<CR>", { desc = "Buffer Delete" })
+map("n", "<leader>j", ":cnext<CR>", { silent = true, desc = "Go to next quickfix item" })
+map("n", "<leader>k", ":cprevious<CR>", { silent = true, desc = "Go to previous quickfix item" })
