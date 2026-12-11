@@ -1,9 +1,11 @@
 return {
 	"danielfalk/smart-open.nvim",
+	event = "VeryLazy",
 	branch = "0.2.x",
 	config = function()
 		require("telescope").load_extension("smart_open")
 	end,
+	keys = { "<leader>r" },
 	dependencies = {
 		"kkharji/sqlite.lua",
 		-- Only required if using match_algorithm fzf
