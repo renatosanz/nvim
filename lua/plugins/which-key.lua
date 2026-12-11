@@ -3,9 +3,6 @@ return {
 	event = "VeryLazy",
 	opts = {
 		preset = "helix",
-		icons = {
-			mappings = false,
-		},
 	},
 	keys = {
 		{
