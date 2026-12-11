@@ -6,7 +6,7 @@ It is a personal setup derived from
 buffer tabs, sessions, terminal tabs, folding, markdown rendering, Flash motions
 and recent-file search.
 
-Launch time: **~70 ms** (measured with `nvim --headless --startuptime`).
+Launch time: **~55 ms** (measured with `nvim --headless --startuptime`).
 
 - [What is this?](#what-is-this)
 - [Key Features](#key-features)
@@ -29,7 +29,7 @@ demand, fuzzy finding, git hunks, file browsing, sessions and a floating termina
 
 - **Fast completion**: Blink.cmp with Rust-based fuzzy matching
 - **LSP integration**: native Neovim LSP with Mason for server management
-- **Smart formatting**: Conform.nvim with manual format (`<Space>f`) and LSP fallback
+- **Smart formatting**: Conform.nvim formatter configuration
 - **Git integration**: Gitsigns for blame, diff and hunk management
 - **Fuzzy finding**: Telescope with the Ivy theme, plus smart recent-file search
 - **Motions**: Flash for jump-to-label navigation and Treesitter selection
@@ -74,7 +74,7 @@ demand, fuzzy finding, git hunks, file browsing, sessions and a floating termina
 
 ## Prerequisites
 
-- [Neovim 0.10 or above](https://neovim.io) (Blink and `vim.treesitter.foldexpr` need it)
+- [Neovim 0.11 or above](https://neovim.io) (built-in LSP keymaps, Blink, `vim.treesitter.foldexpr`)
 - [Git](https://git-scm.com/)
 - [ripgrep](https://github.com/BurntSushi/ripgrep) for Telescope live grep
 - [Node.js](https://nodejs.org/) for many LSP servers and formatters
@@ -110,152 +110,96 @@ to install `typescript-language-server` separately.
 
 ## Key Mappings
 
-Leader key is `Space`. `<Space>` below means the leader key.
+No custom keymaps are defined. Only `Space` is set as the leader key; every
+mapping below comes from the plugins or from Neovim itself.
 
-### Insert and terminal
-
-| Key | Mode | Action |
-|---|---|---|
-| `<Esc>` | terminal | Exit terminal mode |
-| `<C-h/j/k/l>` | terminal | Move to split |
-| `<CR>` | insert (completion menu) | Accept completion |
-
-### Files and search (Telescope)
-
-| Key | Action |
-|---|---|
-| `<Space>ff` | Find files |
-| `<Space>s` | Live grep |
-| `<Space><Space>` | Grep word under cursor |
-| `<Space>z` | Fuzzy find in current buffer |
-| `<Space>r` | Recent files (smart-open) |
-| `<Space>fr` | Oldfiles |
-| `<Space>c` | Resume last search |
-| `<Space>d` | Diagnostics |
-| `<Space>gb` | Git branches |
-| `<Space>gc` | Git commits |
-| `-` | Open Oil (parent directory) |
-| `<Space>lg` | LazyGit |
-
-### Flash motions
+### Completion (Blink, default preset)
 
 | Key | Mode | Action |
 |---|---|---|
-| `s` | n/x/o | Jump to a label |
-| `S` | n/x/o | Treesitter node jump |
-| `r` | o | Remote Flash |
-| `R` | o/x | Treesitter search |
-| `<C-s>` | command | Toggle Flash search |
+| `<C-Space>` | insert | Show menu, docs, or hide docs |
+| `<C-n>` / `<C-p>` | insert | Select next / previous item |
+| `<C-y>` | insert | Accept the selected item |
+| `<C-e>` | insert | Cancel the menu |
+| `<Tab>` / `<S-Tab>` | insert | Next / previous snippet placeholder |
+| `<C-k>` | insert | Show / hide signature help |
+| `<C-b>` / `<C-f>` | insert | Scroll documentation up / down |
 
-### LSP (buffer-local)
-
-| Key | Action |
-|---|---|
-| `gd` | Go to definition |
-| `gr` | Go to references |
-| `<F2>` | Rename symbol |
-| `<Space>.` | Code action |
-| `<Space>i` | Add missing imports (TypeScript) |
-| `<Space>e` | Show diagnostic float |
-
-### Editing and formatting
+### Surround (nvim-surround)
 
 | Key | Mode | Action |
 |---|---|---|
-| `<Space>f` | normal/visual | Format buffer or selection |
-| `<Space>w` | normal | Force write |
-| `Q` | normal | Quit without saving |
-| `<Space>q` | visual | Exit visual mode |
-| `<Space>sr` | normal | Search & replace word under cursor |
-| `gy` | normal | Yank entire buffer |
-| `Y` | normal | Yank to end of line |
-| `p` | visual | Paste without losing the register |
-| `J` / `K` | visual | Move selection down / up |
+| `<C-g>s` / `<C-g>S` | insert | Add a pair around the cursor / on new lines |
+| `ys` / `yss` | normal | Add a pair around a motion / the current line |
+| `yS` / `ySS` | normal | Same, on new lines |
+| `ds` | normal | Delete a pair |
+| `cs` / `cS` | normal | Change a pair / change on new lines |
+| `S` / `gS` | visual | Add a pair around the selection / on new lines |
 
-### Windows and buffers
-
-| Key | Action |
-|---|---|
-| `<C-h/j/k/l>` | Move between splits |
-| `<C-Up/Down>` | Resize split height |
-| `<C-Left/Right>` | Resize split width |
-| `<C-w>s` / `<C-w>v` | Split horizontally / vertically (native) |
-| `<Space>o` | Close other buffers and splits |
-| `<Space>bd` | Delete current buffer |
-| `<C-x>` | Close current buffer |
-| `tj` / `tk` | Previous / next buffer (`BufferLineCyclePrev/Next`) |
-| `tn` | New empty buffer |
-| `to` | Close other buffers |
-| `<A-1>`…`<A-9>` | Go to buffer by number |
-| `<Space>L` | Open Lazy plugin manager |
-| `<Space>m` | Open Mason |
-| `<Space>?` | Show buffer-local keymaps (which-key) |
-
-### Quickfix
-
-| Key | Action |
-|---|---|
-| `<Space>j` | Next quickfix item |
-| `<Space>k` | Previous quickfix item |
-
-### Git (Gitsigns)
-
-| Key | Action |
-|---|---|
-| `]c` / `[c` | Next / previous hunk |
-| `<Space>hs` | Stage hunk (or selection) |
-| `<Space>hr` | Reset hunk (or selection) |
-| `<Space>hS` | Stage buffer |
-| `<Space>hu` | Undo stage hunk |
-| `<Space>hR` | Reset buffer |
-| `<Space>hp` | Preview hunk |
-| `<Space>hb` | Blame line (full) |
-| `<Space>hd` | Diff this |
-| `<Space>hD` | Diff against previous commit |
-| `<Space>tb` | Toggle current-line blame |
-| `<Space>td` | Toggle deleted lines |
-| `ih` | Select hunk (operator/visual) |
-
-### Sessions (persistence.nvim)
-
-| Key | Action |
-|---|---|
-| `<Space>qs` | Restore session for current directory |
-| `<Space>qS` | Select a session |
-| `<Space>ql` | Restore last session |
-| `<Space>qd` | Do not save current session on exit |
-
-### Terminal (term.nvim)
+### Folding (nvim-origami)
 
 | Key | Mode | Action |
 |---|---|---|
-| `<C-t>` | n/t | Toggle floating terminal (writes modified buffers first) |
-| `<Space>++` | terminal | New terminal tab |
-| `}` / `{` | terminal | Next / previous terminal tab |
+| `h` / `^` | normal | Move left; close a fold at the start of the line |
+| `l` / `$` | normal | Move right; open a folded line |
+
+### LSP (Neovim built-in defaults)
+
+| Key | Mode | Action |
+|---|---|---|
+| `K` | normal | Hover documentation |
+| `grn` | normal | Rename symbol |
+| `gra` | normal | Code action |
+| `grr` | normal | References |
+| `gri` | normal | Implementation |
+| `grt` | normal | Type definition |
+| `gO` | normal | Document symbols |
+| `<C-s>` | insert | Signature help |
+
+### Oil (inside the Oil buffer)
+
+| Key | Action |
+|---|---|
+| `g?` | Show help |
+| `<CR>` | Open entry |
+| `<C-s>` / `<C-h>` / `<C-t>` | Open in vertical / horizontal split / tab |
+| `<C-p>` | Preview |
+| `<C-c>` | Close Oil |
+| `<C-l>` | Refresh |
+| `-` | Go to parent directory |
+| `_` | Open current working directory |
+| `` ` `` / `g~` | Change directory / change tab directory |
+| `gs` | Change sort |
+| `gx` | Open externally |
+| `g.` | Toggle hidden files |
+| `g\` | Toggle trash |
+
+### Plugins without default keymaps
+
+Telescope, Gitsigns, LazyGit, Mason, persistence.nvim, term.nvim, Flash,
+Conform and Bufferline do not define their own keymaps. Use their commands
+instead: `:Telescope`, `:LazyGit`, `:Mason`, `:Oil`, `:ConformInfo`, `:Lazy`,
+and Neovim's `:bnext` / `:bprevious` / `:bdelete` for buffers.
 
 ## Next / TODO
 
 Pending improvements, most important first. Details and options are in
 [`docs/global_improves/start.md`](docs/global_improves/start.md).
 
-- [ ] **Remove the remaining keystroke timeouts.** `tj`/`tk`/`tn`/`to`, `fd` and
-      `gy` are still installed as mappings, so pressing `t`, `f` and `g` waits
-      for `timeoutlen` before the native motion runs. Move them under the leader
-      key, and set `timeoutlen = 250` in `lua/basics.lua` (still unset).
-- [ ] **Delete dead maps/config.** `fd` still calls `:ToggleTerm`
-      (`lua/basics.lua:67`), which term.nvim does not define; the terminal now
-      uses `<C-t>`. `nvim_treesitter#foldexpr()`
+- [ ] **Delete dead config.** `nvim_treesitter#foldexpr()`
       (`lua/basics.lua:29`) no longer exists and is overridden by Origami.
-      Bufferline's commented `<Tab>`/`<S-Tab>` maps can go.
-- [ ] **Fix duplicate maps.** `<Space>f` format is defined twice
-      (`lua/basics.lua:114` and `lua/plugins/conform.lua:7`) and buffer close
-      twice (`<Space>bd` and `<C-x>`, the latter also shadows Vim's decrement).
-- [ ] **DRY the config.** Merge the two `vim.diagnostic.config` calls, loop the
-      diagnostic highlight resets, move shared Telescope picker options into
-      `defaults`, loop the `prettierd` formatter entries, and reuse a local
-      `telescope.builtin` / `persistence` require.
+- [ ] **Remove the double Mason setup.** `mason.nvim` uses `config = true` and
+      `require("mason").setup()` is also called in `lua/plugins/lsp.lua`.
 - [ ] **Avoid duplicate TypeScript LSP.** Mason can auto-enable `ts_ls` while
       `typescript-tools.nvim` is also attached; exclude `ts_ls`.
+- [ ] **Remove duplicate/obsolete options.** `termguicolors` and `background`
+      are set twice, `hidden` is always on in modern Neovim, and `enabled = true`
+      is the Gruvbox default.
+- [ ] **Give Conform a trigger.** With no keymap and no `format_on_save`, the
+      configured formatters never run. Add `format_on_save` or a command.
+- [ ] **DRY the config.** Merge the two `vim.diagnostic.config` calls, loop the
+      diagnostic highlight resets, move shared Telescope picker options into
+      `defaults`, and loop the `prettierd` formatter entries.
 - [ ] **Trim the markdown dependency.** `render-markdown` depends on the whole
       `mini.nvim` suite; `mini.icons` is enough.
 - [ ] **Update the lockfile policy.** `lazy-lock.json` is gitignored; commit it
